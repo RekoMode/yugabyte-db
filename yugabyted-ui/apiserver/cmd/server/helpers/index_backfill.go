@@ -242,7 +242,7 @@ func (h *HelperContainer) GetIndexBackFillInfo(
     for _, indexInfoFuture := range indexInfoFutures {
         indexInfo := <- indexInfoFuture
         if indexInfo.Error != nil {
-            indexBackFillInfoFuture.Error = err
+            indexBackFillInfoFuture.Error = indexInfo.Error
             future <- indexBackFillInfoFuture
             return
         }
